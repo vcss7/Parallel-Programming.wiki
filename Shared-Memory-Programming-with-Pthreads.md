@@ -1,33 +1,3 @@
-### Using Pthreads API
-To create a thread, we use the pthread.h API
-```
-int pthread_create(
-    pthread_t*              thread_p                /* out */,
-    const pthread_attr_t*   attr_p                  /* in  */,
-    void*                   (*start_routine)(void*) /* in  */,
-    void*                   args_p                  /* in  */);
-```
-
-
-### Compiling and Running MPI programs
-`mpicc` is a wrapper for the gcc compiler that simplifies compiling MPI 
-programs. It finds the appropriate MPI header files and handles linking object
-files to MPI libraries.
-
-```
-# compiling
-mpicc -g -Wall -o program program.c
-```
-
-`mpiexec` starts *n* number of instances of the program and handles the
-communication between them. *n* is the number of processors specified to use.
-
-```
-# running
-mpiexec -n 2 --mca opal_warn_on_missing_libcuda 0 ./program
-```
-
-
 ## Shared Memory Programming with PThreads
 A shared memory system is a system that uses multiple cores (or threads) that
 all have access to the same memory locations.
@@ -59,7 +29,19 @@ To run
 ```
 
 
+### Using Pthreads API
+To create a thread, we use the pthread.h API
+```
+int pthread_create(
+    pthread_t*              thread_p                /* out */,
+    const pthread_attr_t*   attr_p                  /* in  */,
+    void*                   (*start_routine)(void*) /* in  */,
+    void*                   args_p                  /* in  */);
+```
+
+
 ### Potential Problems with Shared Memory Programming
+
 
 #### Global Variables
 Global variables may cause a program to not have any errors if there is a
