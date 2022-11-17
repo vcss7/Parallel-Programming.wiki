@@ -1,4 +1,4 @@
-### Using Pthreads
+### Using Pthreads API
 To create a thread, we use the pthread.h API
 ```
 int pthread_create(
